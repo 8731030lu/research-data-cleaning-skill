@@ -1,0 +1,62 @@
+{
+  "case_id": "example-illustrative",
+  "tables": [
+    {
+      "path": "example_data.csv",
+      "sheet": null,
+      "delimiter": "auto",
+      "encoding_hint": "auto",
+      "header_row": 0,
+      "primary_key": ["sample_id"],
+      "drop_columns": []
+    }
+  ],
+  "columns": [
+    {
+      "raw": "sample_id",
+      "field": "sample_id",
+      "type": "string",
+      "note": "行身份主键，去重时忽略大小写与首尾空格"
+    },
+    {
+      "raw": "conc",
+      "field": "concentration",
+      "type": "numeric",
+      "unit": { "from": "mg/L", "to": "ug/mL", "factor": 1.0, "offset": 0.0, "precision": 3 },
+      "missing_sentinels": ["-999"],
+      "missing_mapping": { "-999": "below_detection_limit", "": "record_missing" },
+      "qc": { "min": 0.0, "max": 100.0, "warn_min": 0.0, "warn_max": 50.0 },
+      "note": "字典：-999=低于检出限；0≤conc≤100；mg/L→ug/mL 因子 1.0"
+    },
+    {
+      "raw": "temp",
+      "field": "temperature",
+      "type": "numeric",
+      "missing_sentinels": ["999"],
+      "missing_mapping": { "999": "record_missing", "": "record_missing" },
+      "qc": { "min": -20.0, "max": 60.0 },
+      "note": "字典：999=录入缺失；-20≤temp≤60"
+    },
+    {
+      "raw": "note",
+      "field": "note",
+      "type": "string"
+    }
+  ],
+  "dedup": {
+    "mode": "fuzzy",
+    "keys": ["sample_id"],
+    "fuzzy_fields": ["sample_id"],
+    "fuzzy_threshold": 0.85,
+    "keep": "most_complete"
+  },
+  "outputs": {
+    "cleaned_table": "cleaned_data.csv",
+    "change_log": "change_log.csv",
+    "quality_report": "quality_report.md",
+    "summary": "cleaning_summary.json"
+  },
+  "charts": [
+    { "kind": "histogram", "field": "concentration", "output": "fig_concentration.png", "title": "浓度分布（清洗后，示例）" }
+  ]
+}

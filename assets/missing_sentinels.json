@@ -1,0 +1,15 @@
+{
+  "default_missing_sentinels": [
+    "", " ", "-999", "-9999", "-99999", "999", "9999",
+    "na", "n/a", "null", "none", "nan", ".", "-", "--",
+    "missing", "缺失", "未检测", "无"
+  ],
+  "missing_types": {
+    "record_missing": "录入缺失：单元格为空或占位符，原因未说明",
+    "not_detected": "未检测：字典/工单说明该值未检出",
+    "below_detection_limit": "低于检出限：通常写作 <LOD 或固定占位符，例如 -999 在字典中被约定为低于检出限",
+    "true_zero": "真值 0：测量值确实为 0，不得当作缺失",
+    "invalid_placeholder": "无效占位符：占位符本身不代表任何测量，须标记并保留原值"
+  },
+  "usage": "脚本内置 DEFAULT_SENTINELS（见 scripts/clean.py）。每列可用 missing_sentinels 追加，用 missing_mapping 给特定占位符标注语义；缺失处保持空值，绝不填补。"
+}

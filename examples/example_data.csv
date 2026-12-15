@@ -1,0 +1,10 @@
+sample_id,conc,temp,note
+ABC-01,12.3,25.0,ok
+abc-01,12.4,25.1,approx-dup-case
+"ABC-01 ",-999,25.2,dup-space-missing-conc
+DEF-02,"1,5",25.3,european-decimal
+GHI-03,2.5e1,25.5,scientific
+JKL-04,<0.01,25.6,below-LOD
+MNO-05,,999,missing-conc-and-temp
+PQR-07,150.0,25.8,outlier-above-max
+PQR-07,150.0,25.9,exact-dup-of-outlier

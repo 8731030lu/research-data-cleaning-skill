@@ -1,0 +1,35 @@
+{
+  "note": "换算因子必须来自数据字典/工单。本表是常见浓度的便捷查对表，帮助避免把 mg/L↔ug/mL 这类等价单位算错。factor 表示 1 from = factor to。",
+  "concentration": [
+    { "from": "mg/L", "to": "ug/mL", "factor": 1.0, "why": "mg/L = 1e-3 g/L；ug/mL = 1e-6 g / 1e-3 L = 1e-3 g/L，二者相等" },
+    { "from": "ug/mL", "to": "mg/L", "factor": 1.0, "why": "同上，等价" },
+    { "from": "mg/L", "to": "mg/dL", "factor": 0.1, "why": "1 L = 10 dL" },
+    { "from": "mg/dL", "to": "mg/L", "factor": 10.0, "why": "1 dL = 0.1 L" },
+    { "from": "ug/L", "to": "ng/mL", "factor": 1.0, "why": "1 ug/L = 1 ng/mL，等价" },
+    { "from": "ng/mL", "to": "ug/L", "factor": 1.0, "why": "同上" },
+    { "from": "g/L", "to": "mg/mL", "factor": 1.0, "why": "1 g/L = 1 mg/mL，等价" },
+    { "from": "mg/mL", "to": "mg/L", "factor": 1000.0, "why": "1 mL = 1e-3 L" },
+    { "from": "ug/mL", "to": "ng/mL", "factor": 1000.0, "why": "1 ug = 1000 ng" },
+    { "from": "%", "to": "fraction", "factor": 0.01, "why": "百分比转小数" },
+    { "from": "ppm", "to": "mg/L", "factor": 1.0, "why": "稀水溶液中 1 ppm ≈ 1 mg/L" },
+    { "from": "ppb", "to": "ug/L", "factor": 1.0, "why": "稀水溶液中 1 ppb ≈ 1 ug/L" }
+  ],
+  "mass": [
+    { "from": "g", "to": "mg", "factor": 1000.0 },
+    { "from": "mg", "to": "ug", "factor": 1000.0 },
+    { "from": "ug", "to": "ng", "factor": 1000.0 },
+    { "from": "kg", "to": "g", "factor": 1000.0 }
+  ],
+  "volume": [
+    { "from": "L", "to": "mL", "factor": 1000.0 },
+    { "from": "mL", "to": "uL", "factor": 1000.0 },
+    { "from": "dL", "to": "L", "factor": 0.1 }
+  ],
+  "length": [
+    { "from": "m", "to": "cm", "factor": 100.0 },
+    { "from": "cm", "to": "mm", "factor": 10.0 },
+    { "from": "mm", "to": "um", "factor": 1000.0 },
+    { "from": "nm", "to": "um", "factor": 0.001 }
+  ],
+  "rule": "复合单位先约分再乘因子：把 from 与 to 都化成同一基准单位，再取比值。无法确定的单位不要猜，留空 unit 并列入待人工确认。"
+}
